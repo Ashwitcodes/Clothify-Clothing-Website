@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { SlidersHorizontal } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import FilterSidebar, { Filters } from "@/components/FilterSidebar";
@@ -15,12 +16,22 @@ const Shop = () => {
     sortBy: "default",
   });
 
+  const [searchParams] = useSearchParams();
+  const query = searchParams.get("q")?.toLowerCase() || "";
+
   const filtered = useMemo(() => {
     let result = products.filter((p) => {
       if (filters.category && p.category !== filters.category) return false;
       if (filters.color && !p.colors.includes(filters.color)) return false;
       if (filters.size && !p.sizes.includes(filters.size)) return false;
       if (p.price < filters.priceRange[0] || p.price > filters.priceRange[1]) return false;
+
+      if (query) {
+        const inName = p.name.toLowerCase().includes(query);
+        const inDesc = p.description.toLowerCase().includes(query);
+        if (!inName && !inDesc) return false;
+      }
+
       return true;
     });
 
@@ -45,6 +56,9 @@ const Shop = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl md:text-4xl font-display font-bold">Shop Collection</h1>
+            {query && (
+              <p className="text-sm text-muted-foreground">Search results for "{query}"</p>
+            )}
             <p className="text-muted-foreground mt-1">{filtered.length} products</p>
           </div>
           <button

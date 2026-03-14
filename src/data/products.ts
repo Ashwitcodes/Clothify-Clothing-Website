@@ -1,7 +1,8 @@
 import dressRed from "@/assets/products/dress-red.jpg";
-import blazerNavy from "@/assets/products/blazer-navy.jpg";
-import gownBlack from "@/assets/products/gown-black.jpg";
-import shirtCream from "@/assets/products/shirt-cream.jpg";
+import dressRed2 from "@/assets/products/dress-green.jpeg"
+import blazerNavy from "@/assets/products/Blue Dress.jpeg";
+import gownBlack from "@/assets/products/Gown Dress.jpeg";
+import shirtCream from "@/assets/products/Cream Suit.jpeg";
 import dressOlive from "@/assets/products/dress-olive.jpg";
 import coatMaroon from "@/assets/products/coat-maroon.jpg";
 import suitWhite from "@/assets/products/suit-white.jpg";
@@ -29,7 +30,7 @@ export const products: Product[] = [
     id: "1",
     name: "Scarlet V-Neck Cocktail Dress",
     price: 4999,
-    image: dressRed,
+    image: dressRed2,
     category: "Dresses",
     colors: ["Red"],
     sizes: ["XS", "S", "M", "L", "XL"],
@@ -53,7 +54,7 @@ export const products: Product[] = [
   },
   {
     id: "3",
-    name: "Noir Evening Gown",
+    name: "Embroidered Sharara Suit Set",
     price: 12999,
     image: gownBlack,
     category: "Dresses",

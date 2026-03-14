@@ -66,10 +66,10 @@ const Index = () => {
       <footer className="bg-primary text-primary-foreground py-12">
         <div className="container mx-auto px-4 text-center">
           <h3 className="font-display text-2xl font-bold mb-2">
-            LUXE<span className="text-gold-gradient">STYLE</span>
+            CLOTH<span className="text-gold-gradient">STYLE</span>
           </h3>
           <p className="text-primary-foreground/60 text-sm">
-            © 2026 LuxeStyle. AI-Powered Fashion for Everyone.
+            © 2026 ClothStyle. AI-Powered Fashion for Everyone.
           </p>
         </div>
       </footer>

@@ -1,7 +1,7 @@
-import { Link, useLocation } from "react-router-dom";
-import { ShoppingBag, Heart, Sparkles, Menu, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ShoppingBag, Heart, Sparkles, Menu, X, Search } from "lucide-react";
 import { useStore } from "@/store/useStore";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = () => {
@@ -9,6 +9,27 @@ const Navbar = () => {
   const cartCount = useStore((s) => s.cartCount());
   const wishlistCount = useStore((s) => s.wishlist.length);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname.startsWith("/shop")) {
+      const params = new URLSearchParams(location.search);
+      setSearchTerm(params.get("q") || "");
+    } else {
+      setSearchTerm("");
+    }
+  }, [location]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const term = searchTerm.trim();
+    if (term) {
+      navigate(`/shop?q=${encodeURIComponent(term)}`);
+    } else {
+      navigate(`/shop`);
+    }
+  };
 
   const links = [
     { to: "/", label: "Home" },
@@ -18,9 +39,9 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto px-4 flex items-center justify-between h-16">
-        <Link to="/" className="font-display text-2xl font-bold tracking-tight">
-          LUXE<span className="text-gold-gradient">STYLE</span>
+      <div className="container mx-auto px-4 flex items-center justify-between h-16 gap-4">
+        <Link to="/" className="font-display text-2xl font-bold tracking-tight shrink-0">
+          CLOTH<span className="text-gold-gradient">STYLE</span>
         </Link>
 
         {/* Desktop nav */}
@@ -38,6 +59,23 @@ const Navbar = () => {
             </Link>
           ))}
         </div>
+
+        {/* Search Bar */}
+        <form
+          onSubmit={handleSearchSubmit}
+          className="hidden md:block flex-1 max-w-xs"
+        >
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search products..."
+              className="w-full pl-10 pr-3 py-2 rounded-lg border border-border bg-background text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+            />
+          </div>
+        </form>
 
         <div className="flex items-center gap-4">
           <Link to="/wishlist" className="relative hover:text-accent transition-colors">
